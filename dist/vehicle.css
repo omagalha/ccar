@@ -16,3 +16,8 @@
 /* Tamanho pela altura: preserva a proporção real e nunca corta a foto */
 .vehicle-main-photo{aspect-ratio:auto;height:clamp(520px,calc(100svh - 190px),820px);min-height:0;background:transparent}.vehicle-main-photo .vehicle-photo-foreground{width:auto!important;height:auto!important;max-width:100%;max-height:100%;aspect-ratio:auto!important;object-fit:contain!important;object-position:center}
 @media(max-width:650px){.vehicle-main-photo{aspect-ratio:auto;height:min(72svh,680px);min-height:430px}.vehicle-main-photo .vehicle-photo-foreground{width:auto!important;height:auto!important;max-width:100%;max-height:100%;object-fit:contain!important}}
+
+.vehicle-sticky-cta{display:none}
+@media(max-width:960px){.vehicle-sticky-cta{position:fixed;left:0;right:0;bottom:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 4% calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #daddd5;box-shadow:0 -8px 24px #0d100d1a;transition:transform .2s}.vehicle-sticky-cta[hidden]{display:none}.vehicle-sticky-cta.is-hidden{transform:translateY(110%)}.vehicle-sticky-cta div{min-width:0}.vehicle-sticky-cta span{display:block;font-size:11px;color:#777d73;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.vehicle-sticky-cta strong{display:block;font:600 20px 'Manrope',sans-serif;letter-spacing:-.5px}.vehicle-sticky-cta .gold{flex-shrink:0;padding:14px 20px}body.has-sticky-cta footer{padding-bottom:110px}}
+@media(max-width:650px){.vehicle-breadcrumb{display:none}.vehicle-content{padding-top:0}}
+@media(prefers-reduced-motion:reduce){.vehicle-sticky-cta{transition:none}}

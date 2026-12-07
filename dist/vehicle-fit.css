@@ -21,7 +21,7 @@
 
 @media (max-width: 650px) {
   .vehicle-main-photo {
-    height: min(72svh, 680px) !important;
-    min-height: 430px !important;
+    height: min(56svh, 520px) !important;
+    min-height: 300px !important;
   }
 }

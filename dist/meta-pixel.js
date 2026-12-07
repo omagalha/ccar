@@ -80,12 +80,12 @@
     banner.innerHTML = `
       <div class="cookie-copy">
         <strong id="cookieTitle">Sua privacidade na C CAR</strong>
-        <p id="cookieDescription">Usamos cookies opcionais da Meta para medir campanhas e entender quais veículos despertam interesse. Você pode aceitar ou recusar sem afetar o funcionamento do site.</p>
+        <p id="cookieDescription">Usamos cookies opcionais da Meta para medir campanhas. O site funciona normalmente se você recusar.</p>
         <a href="privacidade.html">Privacidade e cookies</a>
       </div>
       <div class="cookie-actions">
-        <button class="outline" type="button" data-cookie-choice="rejected">Recusar opcionais</button>
-        <button class="gold" type="button" data-cookie-choice="accepted">Aceitar opcionais</button>
+        <button class="cookie-choice" type="button" data-cookie-choice="rejected">Recusar</button>
+        <button class="cookie-choice" type="button" data-cookie-choice="accepted">Aceitar</button>
       </div>`;
     document.body.appendChild(banner);
 
@@ -113,7 +113,7 @@
       settings.textContent = 'Cookies';
       settings.onclick = () => {
         banner.hidden = false;
-        banner.querySelector('[data-cookie-choice="accepted"]').focus();
+        banner.querySelector('[data-cookie-choice]').focus();
       };
       footerLinks.appendChild(settings);
     }
