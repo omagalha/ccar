@@ -1,0 +1,95 @@
+/* Aba Diagnóstico OBD — segue a identidade do painel (admin.css) */
+.diag-connect{display:flex;align-items:center;justify-content:space-between;gap:20px;background:#1a1e18;color:#fff;padding:22px 24px;border-bottom:2px solid var(--gold)}
+.diag-connect-info{display:flex;align-items:center;gap:16px;min-width:0}.diag-connect-info p{margin:0;color:#bdc6b5;font-size:12px;line-height:1.5}
+.diag-connect-actions{display:flex;gap:10px;flex-shrink:0}.diag-connect .outline{color:#fff;border-color:#ffffff40}
+.diag-pill{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;font-size:10px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;white-space:nowrap;background:#ffffff14;color:#cfd5c8}
+.diag-pill:before{content:'';width:8px;height:8px;border-radius:50%;background:#7d8378}
+.diag-pill.on{background:#29452f;color:#cfe8d2}.diag-pill.on:before{background:#6fd283;box-shadow:0 0 0 3px #6fd28333}
+.diag-pill.busy:before{background:var(--gold);animation:diag-blink 1s infinite}.diag-pill.error{background:#5a2620;color:#f4cfc8}.diag-pill.error:before{background:#e07766}
+@keyframes diag-blink{50%{opacity:.25}}
+.diag-steps{display:flex;gap:0;margin:0 0 18px;padding:0;list-style:none;counter-reset:step;background:#fff;border:1px solid var(--line);border-top:0}
+.diag-steps li{flex:1;counter-increment:step;font-size:11px;color:#62695e;padding:14px 18px 14px 50px;position:relative;border-right:1px solid var(--line);line-height:1.5}
+.diag-steps li:last-child{border-right:0}.diag-steps li:before{content:counter(step);position:absolute;left:16px;top:13px;width:22px;height:22px;display:grid;place-items:center;border:1px solid var(--gold);color:var(--gold-dark);font-weight:700;font-size:10px;border-radius:50%}
+.diag-vehicle{margin-bottom:18px}.diag-vehicle-grid{grid-template-columns:1.4fr 1.2fr .7fr .8fr 1.1fr;gap:0 14px}
+.diag-actions,.diag-result-actions{display:flex;gap:10px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:16px}
+.outline.danger{color:#9c3e32;border-color:#d7b0aa}.outline.danger:not(:disabled):hover{background:#fae7e3}
+.diag-live-card{margin-bottom:18px}
+.diag-live{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.diag-live div{background:#fff;padding:16px}.diag-live span{display:block;font-size:9px;text-transform:uppercase;letter-spacing:.7px;color:#7a8076}
+.diag-live strong{display:block;font:600 26px 'Manrope',sans-serif;margin-top:8px;font-variant-numeric:tabular-nums}.diag-live small{font-size:11px;color:#8a9086;margin-left:4px;font-weight:500}
+.diag-result{margin-bottom:18px}
+.diag-summary{display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border:1px solid var(--line);margin-bottom:14px}
+.diag-summary article{padding:20px 22px;border-right:1px solid var(--line);border-top:3px solid #c9cdc3}.diag-summary article:last-child{border-right:0}
+.diag-summary article.good{border-top-color:#467650}.diag-summary article.bad{border-top-color:#b84b3e}.diag-summary article.warn{border-top-color:#c9aa70}
+.diag-summary span{display:block;color:#777e73;font-size:10px;text-transform:uppercase;letter-spacing:.7px}
+.diag-summary strong{display:block;font:600 29px 'Manrope',sans-serif;margin:10px 0 4px}.diag-summary strong.diag-small{font-size:14px;word-break:break-all;margin-top:16px}
+.diag-summary .bad strong{color:#a03f33}.diag-summary .good strong{color:#2f6339}.diag-summary small{display:block;font-size:10px;color:#868c82}
+.diag-alert{background:#fff7e7;border-left:3px solid var(--gold);padding:13px 16px;font-size:12px;color:#674f22;margin:0 0 14px}
+.diag-alert.cleared{background:#eef3ea;border-color:#467650;color:#2f4c34}
+.diag-result-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(280px,1fr);gap:14px;margin-bottom:14px}
+.diag-codes{display:flex;flex-direction:column;gap:10px}
+.diag-code{display:grid;grid-template-columns:96px 1fr;border:1px solid #dcdfd7;border-left:3px solid #c0a269}
+.diag-code.alta{border-left-color:#b84b3e}.diag-code.baixa{border-left-color:#8c9286}
+.diag-code-id{background:#f4f5f1;padding:14px;display:flex;flex-direction:column;justify-content:center}
+.diag-code-id strong{font:700 17px 'Manrope',sans-serif;letter-spacing:.3px}.diag-code-id span{font-size:9px;color:#7a8076;text-transform:uppercase;letter-spacing:.6px;margin-top:3px}
+.diag-code-body{padding:13px 15px;min-width:0}.diag-code-body p{margin:0;font-size:13px;color:var(--ink);line-height:1.5}
+.diag-code-note{display:block;font-size:11px;color:#6f5730;background:#f7f0e0;padding:7px 9px;margin-top:8px;line-height:1.5}
+.diag-code-meta{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:9px}
+.diag-code-meta button{font-size:10px;color:var(--gold-dark);font-weight:700;padding:2px 0}
+.diag-sev{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;padding:4px 7px;background:#f1e5c9;color:#765c2f}
+.diag-sev.alta{background:#fae7e3;color:#8b3329}.diag-sev.baixa{background:#eceee8;color:#5f665b}
+.diag-ok{display:flex;flex-direction:column;gap:5px;padding:22px;background:#eef3ea;border:1px solid #d3dfcf}
+.diag-ok strong{font:600 16px 'Manrope',sans-serif;color:#2f6339}.diag-ok span{font-size:12px;color:#55705a}
+.diag-readiness{display:flex;flex-direction:column}
+.diag-readiness div{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-top:1px solid #e6e8e2;font-size:12px}.diag-readiness div:first-child{border-top:0}
+.diag-readiness strong{font-size:10px;text-transform:uppercase;letter-spacing:.5px}.diag-readiness .ok strong{color:#2f6339}.diag-readiness .pending strong{color:#9a7537}
+.diag-notes{margin:0 0 14px}.diag-notes textarea{background:#fff}
+.diag-result-actions{border-top:0;padding-top:0;justify-content:flex-end}
+.diag-history-card .dashboard-card-head{align-items:end}.diag-history-search{width:260px;font-size:9px;letter-spacing:.7px}.diag-history-search input{margin-top:6px}
+.diag-count{display:inline-flex;min-width:22px;height:20px;align-items:center;justify-content:center;background:#e1e3dc;border-radius:10px;font-size:10px;margin-left:6px;vertical-align:middle;font-family:'DM Sans',sans-serif;letter-spacing:0}
+.diag-history em.good{color:#2f6339}.diag-history em.bad{color:#a03f33;font-weight:700}
+.diag-dialog{max-width:640px}.diag-dialog p{font-size:13px}
+#diagPrint{display:none}
+
+@media(max-width:1100px){.diag-vehicle-grid{grid-template-columns:1fr 1fr}.diag-live{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:900px){.diag-summary{grid-template-columns:1fr 1fr}.diag-summary article:nth-child(2){border-right:0}.diag-summary article{border-bottom:1px solid var(--line)}.diag-result-grid{grid-template-columns:1fr}}
+@media(max-width:620px){
+  .diag-connect{flex-direction:column;align-items:stretch;padding:18px}.diag-connect-info{flex-direction:column;align-items:flex-start;gap:10px}
+  .diag-connect-actions{flex-direction:column-reverse}.diag-connect-actions button{width:100%}
+  .diag-steps{flex-direction:column}.diag-steps li{border-right:0;border-bottom:1px solid var(--line)}.diag-steps li:last-child{border-bottom:0}
+  .diag-vehicle-grid{grid-template-columns:1fr}.diag-actions button,.diag-result-actions button{flex:1 1 100%}
+  .diag-live{grid-template-columns:1fr 1fr}.diag-live strong{font-size:22px}
+  .diag-summary strong{font-size:23px}.diag-code{grid-template-columns:1fr}.diag-code-id{flex-direction:row;align-items:baseline;gap:10px;padding:10px 14px}
+  .diag-history-card .dashboard-card-head{flex-direction:column;align-items:stretch}.diag-history-search{width:100%}
+}
+
+/* Laudo impresso / salvo em PDF */
+@media print{
+  html.diag-printing body>*:not(#diagPrint){display:none!important}
+  html.diag-printing body{background:#fff}
+  html.diag-printing #diagPrint{display:block}
+  @page{size:A4;margin:14mm}
+}
+.diag-report{font:12px 'DM Sans',Arial,sans-serif;color:#151715;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.diag-report-head{display:flex;align-items:center;gap:22px;background:#151914;color:#fff;padding:18px 22px;border-bottom:3px solid #c9aa70}
+.diag-report-head img{width:120px}.diag-report-head span{font-size:9px;letter-spacing:1.8px;color:#dbc493;font-weight:700}
+.diag-report-head h1{font:600 21px 'Manrope',Arial,sans-serif;margin:6px 0 0;letter-spacing:-.4px;color:#fff}
+.diag-report-demo{background:#fae7e3;color:#8b3329;font-weight:700;text-align:center;padding:8px;letter-spacing:1px;margin:10px 0 0}
+.diag-report-grid{display:grid;grid-template-columns:1fr 1fr;border:1px solid #d9dcd4;margin-top:14px}
+.diag-report-grid div{padding:9px 12px;border-bottom:1px solid #e3e5df}.diag-report-grid div:nth-child(odd){border-right:1px solid #e3e5df}
+.diag-report span{display:block;font-size:8.5px;text-transform:uppercase;letter-spacing:.7px;color:#7a8076}
+.diag-report-grid strong{display:block;font-size:12px;margin-top:3px}
+.diag-report-status{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}
+.diag-report-status div{border:1px solid #d9dcd4;border-top:3px solid #c9cdc3;padding:10px 12px}
+.diag-report-status div.good{border-top-color:#467650}.diag-report-status div.bad{border-top-color:#b84b3e}
+.diag-report-status strong{display:block;font:600 17px 'Manrope',Arial,sans-serif;margin-top:4px}
+.diag-report h2{font:600 13px 'Manrope',Arial,sans-serif;margin:16px 0 7px;letter-spacing:0;text-transform:uppercase;color:#8a6a32}
+.diag-report table{width:100%;border-collapse:collapse}.diag-report th{text-align:left;font-size:8.5px;text-transform:uppercase;letter-spacing:.6px;color:#7a8076;border-bottom:1px solid #c9cdc3;padding:6px 8px}
+.diag-report td{border-bottom:1px solid #e6e8e2;padding:7px 8px;font-size:11.5px}.diag-report td:first-child{font-weight:700;white-space:nowrap}
+.diag-report p{color:#333;line-height:1.55;margin:6px 0}
+.diag-report-alert{background:#fff7e7;border-left:3px solid #c9aa70;padding:9px 12px}
+.diag-report-legal{font-size:9.5px;color:#666!important;margin-top:16px!important;border-top:1px solid #e3e5df;padding-top:10px}
+.diag-report-sign{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:44px}
+.diag-report-sign div{font-size:10px;color:#555;text-align:center}.diag-report-sign span{display:block;border-top:1px solid #333;margin-bottom:6px}
+.diag-report-foot{text-align:center;font-size:9px;color:#8a8f86!important;margin-top:22px!important}
+.diag-report-small{font-size:10px;color:#666!important}

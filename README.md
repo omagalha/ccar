@@ -67,3 +67,17 @@ O gerador também oferece o contrato baseado no PDF enviado, com as cláusulas p
 O documento é marcado como minuta para conferência. Não houve revisão jurídica das cláusulas. Pontos encontrados no modelo original: o prazo de 30 dias atribuído ao art. 26, II, CDC diverge dos 90 dias previstos para produtos duráveis; cláusulas de exclusão de vícios ocultos e garantia limitada precisam de revisão. O endereço da vendedora no contrato enviado (Av. Getúlio Vargas, 481, São Félix) difere do comprovante CNPJ; o cadastro fixo continua com o endereço do comprovante até confirmação. A qualificação do representante e seus poderes ficam em branco, sem atribuir automaticamente condição societária.
 
 O exemplo `examples/C-CAR-contrato-teste.docx` usa somente informações fictícias. Estrutura OOXML, presença das 14 cláusulas e ausência de dados do comprador anterior foram verificadas.
+
+## Diagnóstico OBD (leitor Bluetooth)
+
+A aba **Diagnóstico** do painel conversa com um leitor **ELM327 Bluetooth BLE** (ex.: Vgate iCar Pro BLE) pelo próprio navegador, sem aplicativo. Funciona no Chrome do Android e no Chrome/Edge do computador com Bluetooth; o Safari do iPhone não permite acesso ao Bluetooth. O botão **Modo demonstração** simula um carro com falhas para treinar a equipe; esses dados não são salvos.
+
+Execute `supabase-diagnostico.sql` depois dos demais scripts. Ele cria `diag_scans` (histórico de leituras, somente inserção: a equipe não edita nem exclui) e `diag_code_notes` (descrições e observações próprias da loja por código), ambos restritos a `admin_users` por RLS. Sem o SQL, a leitura e o laudo funcionam, mas nada fica salvo.
+
+O que a aba faz: lê códigos confirmados (modo 03), pendentes (07) e permanentes (0A), estado da luz da injeção e autotestes de prontidão (0101), distância e tempo desde a última limpeza de códigos (PIDs 31/4E/30), chassi (0902) e dados ao vivo. A leitura cobre o protocolo genérico OBD-II/OBD-BR2 (motor e emissões); ABS, airbag, câmbio e módulos de conforto usam protocolos de cada montadora e não fazem parte.
+
+**Apagar falhas** exige motivo e confirmação, e grava a leitura no histórico com usuário, data, motivo e os códigos que existiam antes. Se o veículo estiver anunciado, o painel exibe um alerta sobre vício oculto. Códigos permanentes não podem ser apagados pelo leitor.
+
+O **laudo** é gerado no navegador e salvo em PDF pela janela de impressão (“Salvar como PDF”). Ele inclui códigos, autotestes e um aviso quando a memória de falhas foi apagada recentemente.
+
+A tabela de códigos genéricos em português fica em `dist/obd-codes.js`. Para códigos de fabricante, use “Observação da loja” no próprio painel.

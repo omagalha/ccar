@@ -8,11 +8,14 @@
   <title>Painel de gestão | C CAR</title>
   <link rel="stylesheet" href="style.css?v=10">
   <link rel="stylesheet" href="admin.css?v=4">
+  <link rel="stylesheet" href="diagnostico.css?v=1">
   <script src="config.js?v=10"></script>
   <script src="contract-template.js?v=10" defer></script>
   <script src="documents.js?v=10" defer></script>
-  <script src="admin-app.js?v=4" defer></script>
+  <script src="admin-app.js?v=5" defer></script>
   <script src="crm.js?v=1" defer></script>
+  <script src="obd-codes.js?v=1" defer></script>
+  <script src="diagnostico.js?v=1" defer></script>
 </head>
 <body class="admin-body">
   <header class="admin-header">
@@ -45,6 +48,7 @@
         <button class="active" id="overviewTab" data-admin-tab="overview" role="tab" aria-selected="true">Visão geral</button>
         <button id="inventoryTab" data-admin-tab="inventory" role="tab" aria-selected="false">Estoque <span id="inventoryTabCount">0</span></button>
         <button id="crmTab" data-admin-tab="crm" role="tab" aria-selected="false">CRM <span id="crmTabCount">0</span></button>
+        <button id="diagTab" data-admin-tab="diag" role="tab" aria-selected="false">Diagnóstico</button>
       </nav>
 
       <section id="overviewPanel" class="admin-tab-panel" role="tabpanel" aria-labelledby="overviewTab">
@@ -87,6 +91,49 @@
           <div class="crm-funnel-wrap"><div id="crmFunnel" class="crm-funnel" aria-label="Funil de vendas"></div></div>
           <div class="crm-support-grid"><article class="dashboard-card"><div class="dashboard-card-head"><div><span class="eyebrow">RELACIONAMENTO</span><h3>Próximos aniversários</h3></div></div><div id="crmBirthdays" class="crm-birthday-list"></div></article><article class="dashboard-card"><div class="dashboard-card-head"><div><span class="eyebrow">DEMANDA</span><h3>Clientes por veículo</h3></div></div><div id="crmVehicleInterest" class="crm-interest-list"></div></article></div>
         </div>
+      </section>
+
+      <section id="diagPanel" class="admin-tab-panel" role="tabpanel" aria-labelledby="diagTab" hidden>
+        <div class="crm-heading"><div><span class="eyebrow">LEITOR OBD · ELM327 BLUETOOTH</span><h2>Diagnóstico eletrônico</h2><p>Leia falhas do motor, acompanhe dados ao vivo e gere o laudo para o cliente.</p></div></div>
+        <div id="diagSetupNotice" class="crm-setup" hidden><strong>O histórico de leituras precisa ser ativado no Supabase.</strong><p>Execute o arquivo <code>supabase-diagnostico.sql</code> no SQL Editor. A leitura e o laudo funcionam mesmo sem ele, mas nada fica salvo.</p></div>
+        <div id="diagBrowserNotice" class="crm-setup" hidden><strong>Este navegador não acessa o Bluetooth.</strong><p>Abra o painel no Chrome do Android (ou Chrome/Edge no computador com Bluetooth). No iPhone o navegador não permite. O modo demonstração funciona em qualquer lugar.</p></div>
+
+        <div class="diag-connect">
+          <div class="diag-connect-info"><span id="diagConnState" class="diag-pill off">Desconectado</span><p id="diagConnDetail"></p></div>
+          <div class="diag-connect-actions"><button id="diagDemoButton" class="outline" type="button">Modo demonstração</button><button id="diagConnectButton" class="gold" type="button">Conectar leitor</button><button id="diagDisconnectButton" class="outline" type="button" hidden>Desconectar</button></div>
+        </div>
+        <ol class="diag-steps"><li>Encaixe o leitor na porta OBD (embaixo do volante).</li><li>Ligue a ignição. Para apagar falhas, deixe o motor desligado.</li><li>Toque em <strong>Conectar leitor</strong> e escolha o aparelho na lista.</li></ol>
+
+        <div class="diag-vehicle dashboard-card">
+          <div class="form-grid diag-vehicle-grid">
+            <label>Veículo<select id="diagVehicle"></select></label>
+            <label id="diagVehicleLabelWrap">Identificação do carro<input id="diagVehicleLabel" maxlength="200" placeholder="Ex.: Onix LT 2019 do cliente João"></label>
+            <label>Placa<input id="diagPlate" maxlength="12" placeholder="ABC1D23"></label>
+            <label>Quilometragem (painel)<input id="diagOdometer" type="number" min="0" inputmode="numeric"></label>
+            <label>Chassi (VIN)<input id="diagVin" maxlength="25" placeholder="Preenchido pelo carro quando disponível"></label>
+          </div>
+          <div class="diag-actions"><button id="diagReadButton" class="gold" type="button" disabled>Ler falhas</button><button id="diagLiveButton" class="outline" type="button" disabled>Dados ao vivo</button><button id="diagClearButton" class="outline danger" type="button" disabled>Apagar falhas</button></div>
+        </div>
+
+        <div id="diagLiveCard" class="dashboard-card diag-live-card" hidden><div class="dashboard-card-head"><div><span class="eyebrow">TEMPO REAL</span><h3>Dados ao vivo</h3></div></div><div id="diagLive" class="diag-live"></div></div>
+
+        <section id="diagResult" class="diag-result" hidden>
+          <div id="diagSummary" class="diag-summary"></div>
+          <p id="diagRecentClear" class="diag-alert" hidden><strong>Atenção:</strong> a memória de falhas foi apagada há pouco tempo ou há autotestes incompletos. Isso é comum após reparo, troca de bateria ou limpeza recente. Em carro de troca ou compra, vale ler de novo depois de alguns dias.</p>
+          <p id="diagClearedNote" class="diag-alert cleared" hidden></p>
+          <div class="diag-result-grid">
+            <article class="dashboard-card"><div class="dashboard-card-head"><div><span class="eyebrow">FALHAS</span><h3>Códigos do motor</h3></div></div><div id="diagCodes" class="diag-codes"></div><p id="diagPermanentNote" class="metrics-note" hidden>Códigos permanentes só somem sozinhos, depois que o próprio carro confirma o reparo. Não dá para apagar pelo leitor.</p></article>
+            <article class="dashboard-card"><div class="dashboard-card-head"><div><span class="eyebrow">PRONTIDÃO</span><h3>Autotestes do carro</h3></div></div><div id="diagReadiness" class="diag-readiness"></div><p class="metrics-note">Autotestes incompletos indicam que os códigos foram apagados recentemente ou a bateria foi desligada.</p></article>
+          </div>
+          <label class="diag-notes">Observações da leitura (saem no laudo)<textarea id="diagNotes" rows="2" maxlength="4000" placeholder="Ex.: falha P0301 resolvida com troca da bobina do cilindro 1"></textarea></label>
+          <div class="diag-result-actions"><button id="diagSaveButton" class="outline" type="button">Salvar no histórico</button><button id="diagReportButton" class="gold" type="button">Gerar laudo (PDF)</button></div>
+        </section>
+
+        <article class="dashboard-card diag-history-card">
+          <div class="dashboard-card-head"><div><span class="eyebrow">HISTÓRICO</span><h3>Leituras salvas <span id="diagHistoryCount" class="diag-count">0</span></h3></div><label class="diag-history-search">BUSCAR<input id="diagHistorySearch" type="search" placeholder="Placa, chassi ou carro"></label></div>
+          <div id="diagHistory" class="crm-interest-list diag-history"></div>
+          <p class="metrics-note">O histórico não pode ser editado nem excluído pela equipe: cada leitura fica registrada com data, hora e responsável.</p>
+        </article>
       </section>
     </section>
   </main>
@@ -157,6 +204,28 @@
     <p>Informações usadas automaticamente nos documentos. A equipe pode consultar, mas não alterar.</p>
     <div class="form-grid"><label>Razão social<input id="adminLegalName" readonly></label><label>CNPJ<input id="adminCompanyCnpj" readonly></label><label>Representante<input id="adminRepresentative" readonly></label><label>Cargo / função<input id="adminRepresentativeRole" readonly></label></div>
     <label>Endereço completo<textarea id="adminCompanyAddress" readonly rows="3"></textarea></label>
+  </dialog>
+
+  <dialog id="diagClearDialog" class="admin-dialog diag-dialog">
+    <div class="dialog-top"><div><span class="eyebrow">AÇÃO REGISTRADA</span><h2>Apagar códigos de falha</h2></div><button type="button" data-close-dialog="diagClearDialog" aria-label="Fechar">✕</button></div>
+    <form id="diagClearForm">
+      <p>Apagar desliga a luz da injeção, mas <strong>não conserta o defeito</strong>. Se a causa continuar, a luz volta depois de alguns ciclos de uso. Os autotestes do carro também são zerados.</p>
+      <p id="diagClearWarning" class="diag-alert" hidden><strong>Este carro está anunciado no site.</strong> Apagar falhas sem reparo para vender pode configurar vício oculto (CDC). Registre o reparo feito no motivo.</p>
+      <div class="form-grid"><label>Motivo<select id="diagClearReason"><option>Reparo concluído</option><option>Troca de peça</option><option>Teste após manutenção</option><option>Falha de bateria / partida</option><option>Outro</option></select></label><label>Detalhe<input id="diagClearDetail" maxlength="600" placeholder="Ex.: troca da bobina do cilindro 1"></label></div>
+      <label class="check crm-consent"><input id="diagClearAck" type="checkbox"> Entendo que apagar não conserta o defeito e que esta ação fica registrada no histórico com meu usuário.</label>
+      <div class="dialog-actions"><button type="button" class="outline" data-close-dialog="diagClearDialog">Cancelar</button><button id="diagClearConfirm" class="gold" disabled>Apagar e registrar</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="diagNoteDialog" class="admin-dialog diag-dialog">
+    <div class="dialog-top"><div><span class="eyebrow">TABELA DA LOJA</span><h2 id="diagNoteTitleText">Código</h2></div><button type="button" data-close-dialog="diagNoteDialog" aria-label="Fechar">✕</button></div>
+    <form id="diagNoteForm">
+      <input type="hidden" id="diagNoteCode">
+      <p id="diagNoteBase" class="muted"></p>
+      <label>Descrição própria (opcional, substitui a padrão)<input id="diagNoteTitle" maxlength="200" placeholder="Ex.: Sensor de rotação (Fiat Firefly)"></label>
+      <label>Observação para a equipe<textarea id="diagNoteText" rows="4" maxlength="4000" placeholder="Ex.: no Onix 1.0 costuma ser a bobina. Oficina do Zé resolve em 1 dia."></textarea></label>
+      <div class="dialog-actions"><button type="button" class="outline" data-close-dialog="diagNoteDialog">Cancelar</button><button id="diagNoteSave" class="gold">Salvar observação</button></div>
+    </form>
   </dialog>
 </body>
 </html>
